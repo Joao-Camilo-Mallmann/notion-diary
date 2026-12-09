@@ -5,12 +5,12 @@
 - Bun (runtime + package manager), ESM (`import`/`export`, `"type": "module"` in package.json)
 - TypeScript compiled with `tsc` to `dist/`
 - `@notionhq/client` v2 for Notion API
-- GitHub Actions for daily automation (Cron: `17 3 * * *` = 00:17 UTC-3 America/Sao_Paulo)
+- GitHub Actions for daily automation (Cron: `17 6 * * *` = 03:17 UTC-3 America/Sao_Paulo)
 
 ## Automation & Scheduling (Cron)
 
 - Workflow: `.github/workflows/main.yml`
-- Schedule: Runs daily at `03:00 UTC` (which corresponds to `00:00` America/Sao_Paulo Brasília Time).
+- Schedule: Runs daily at `06:17 UTC` (which corresponds to `03:17` America/Sao_Paulo Brasília Time).
 - Trigger: Also supports manual trigger (`workflow_dispatch`).
 - **GitHub Inactivity Caveat**: GitHub automatically suspends scheduled workflows if the repository has no commits for 60 consecutive days. If it stops, re-enable via Actions UI.
 

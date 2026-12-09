@@ -1,6 +1,6 @@
 # Daily Notion
 
-Automated daily note block creator for Notion running at midnight (Brasília Time / UTC-3) powered by **GitHub Actions (Cron)** and the Notion API.
+Automated daily note block creator for Notion running at 03:17 AM (Brasília Time / UTC-3) powered by **GitHub Actions (Cron)** and the Notion API.
 
 ---
 
@@ -8,7 +8,7 @@ Automated daily note block creator for Notion running at midnight (Brasília Tim
 
 The script runs automatically via **GitHub Actions** scheduled with **cron**:
 
-* **Cron Expression:** `17 3 * * *` (every day at 03:17 UTC, which corresponds to **00:17 Brasília Time / UTC-3**).
+* **Cron Expression:** `17 6 * * *` (every day at 06:17 UTC, which corresponds to **03:17 Brasília Time / UTC-3**).
 * **Workflow File:** [`.github/workflows/main.yml`](.github/workflows/main.yml)
 * **Manual Trigger:** The workflow includes `workflow_dispatch`, enabling manual runs directly from the **Actions** tab in GitHub.
 
