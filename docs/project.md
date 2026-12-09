@@ -5,7 +5,7 @@
 - Bun (runtime + package manager), ESM (`import`/`export`, `"type": "module"` in package.json)
 - TypeScript compiled with `tsc` to `dist/`
 - `@notionhq/client` v2 for Notion API
-- GitHub Actions for daily automation (Cron: `0 3 * * *` = 00:00 UTC-3 America/Sao_Paulo)
+- GitHub Actions for daily automation (Cron: `17 3 * * *` = 00:17 UTC-3 America/Sao_Paulo)
 
 ## Automation & Scheduling (Cron)
 

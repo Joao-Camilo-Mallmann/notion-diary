@@ -53,6 +53,6 @@ dist/                                     ← compiled JavaScript output
 - Runtime: Bun (package manager + runner), Node.js ESM (`"type": "module"`)
 - Build: TypeScript (`tsc`) compiling to `dist/`
 - Timezone: `America/Sao_Paulo` managed by `SaoPauloDateProvider`
-- Scheduling: GitHub Actions Cron (`0 3 * * *` = 00:00 Brasília); note that GitHub disables cron after 60 days of inactivity
+- Scheduling: GitHub Actions Cron (`17 3 * * *` = 00:17 Brasília); note that GitHub disables cron after 60 days of inactivity
 - Auth: `NOTION_TOKEN` env var (GitHub Actions secret)
 - Day blocks always inserted at **position start** of the month toggle via `appendChildrenAtStart`
