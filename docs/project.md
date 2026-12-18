@@ -5,12 +5,14 @@
 - Bun (runtime + package manager), ESM (`import`/`export`, `"type": "module"` in package.json)
 - TypeScript compiled with `tsc` to `dist/`
 - `@notionhq/client` v2 for Notion API
-- GitHub Actions for daily automation (Cron: `23 8 * * *` = 05:23 UTC-3 America/Sao_Paulo)
+- GitHub Actions for daily automation (Cron: `7 3-5 * * *`, `timezone: America/Sao_Paulo` = 03:07, 04:07, 05:07 Brasília)
 
 ## Automation & Scheduling (Cron)
 
 - Workflow: `.github/workflows/main.yml`
-- Schedule: Runs daily at `08:23 UTC` (which corresponds to `05:23` America/Sao_Paulo Brasília Time).
+- Schedule: Runs daily at `03:07`, `04:07` and `05:07` Brasília Time, using the workflow's `timezone: "America/Sao_Paulo"` (cron hours are local, not UTC).
+- GitHub delays scheduled runs (observed 7–19h late), so there are three slots; the use case is idempotent and a `concurrency` group (`criar-daily`) serializes runs.
+- The date is taken at run time in America/Sao_Paulo, so the schedule must stay after midnight Brasília Time.
 - Trigger: Also supports manual trigger (`workflow_dispatch`).
 - **GitHub Inactivity Caveat**: GitHub automatically suspends scheduled workflows if the repository has no commits for 60 consecutive days. If it stops, re-enable via Actions UI.
 

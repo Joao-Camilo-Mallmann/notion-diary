@@ -2,8 +2,17 @@ name: main
 
 on:
   schedule:
-    - cron: "23 8 * * *" # 05:23 horário de Brasília (UTC-3)
+    # 03:07, 04:07 e 05:07 no horário de Brasília. O GitHub costuma atrasar
+    # execuções agendadas; vários horários aumentam a chance de uma rodar cedo.
+    # O script é idempotente: se a daily do dia já existe, não faz nada.
+    - cron: "7 3-5 * * *"
+      timezone: "America/Sao_Paulo"
   workflow_dispatch: # permite rodar manualmente pelo GitHub também
+
+# Evita duas execuções simultâneas criando o mesmo dia em duplicidade.
+concurrency:
+  group: criar-daily
+  cancel-in-progress: false
 
 jobs:
   criar-daily:
@@ -11,7 +20,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2

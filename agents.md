@@ -44,7 +44,7 @@ src/
 dist/                                     ← compiled JavaScript output
 .github/
   workflows/
-    main.yml                              ← daily cron at 08:23 UTC (05:23 Brasília) + workflow_dispatch
+    main.yml                              ← daily cron 03:07/04:07/05:07 (timezone America/Sao_Paulo) + workflow_dispatch
 ```
 
 ## Key facts
@@ -53,6 +53,6 @@ dist/                                     ← compiled JavaScript output
 - Runtime: Bun (package manager + runner), Node.js ESM (`"type": "module"`)
 - Build: TypeScript (`tsc`) compiling to `dist/`
 - Timezone: `America/Sao_Paulo` managed by `SaoPauloDateProvider`
-- Scheduling: GitHub Actions Cron (`23 8 * * *` = 05:23 Brasília); note that GitHub disables cron after 60 days of inactivity
+- Scheduling: GitHub Actions Cron (`7 3-5 * * *` with `timezone: America/Sao_Paulo`; idempotent, `concurrency` serializes runs); note that GitHub disables cron after 60 days of inactivity
 - Auth: `NOTION_TOKEN` env var (GitHub Actions secret)
 - Day blocks always inserted at **position start** of the month toggle via `appendChildrenAtStart`
